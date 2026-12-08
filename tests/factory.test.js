@@ -1,0 +1,14 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {factoryPresets,copyFactory,factoryGroups} from '../factory.js';
+import {emptyLibrary,validateLibrary,validateState} from '../presets.js';
+import {trackTicks,PPQ} from '../poly.js';
+import {practiceInfo} from '../practice.js';
+import {readFile} from 'node:fs/promises';
+const get=id=>factoryPresets().find(p=>p.id===id).state;
+test('15 unique valid presets with localized names and identical rhythm states',()=>{const en=factoryPresets(),ja=factoryPresets('ja');assert.equal(en.length,15);assert.equal(new Set(en.map(p=>p.id)).size,15);assert.deepEqual([...new Set(en.map(p=>p.group))],factoryGroups);for(let i=0;i<en.length;i++){assert.notEqual(en[i].name,ja[i].name);assert.deepEqual(validateState(en[i].state),ja[i].state);}});
+test('factory states are isolated and copies are valid user presets with unique names',()=>{const p=factoryPresets()[0],l=emptyLibrary();const first=copyFactory(p,l,'Examples');l.presets.push(first);const second=copyFactory(p,l,'Examples');l.presets.push(second);assert.notEqual(first.id,second.id);assert.notEqual(first.name,second.name);first.state.accents[0]=0;p.state.bpm=200;assert.equal(second.state.accents[0],3);assert.equal(get('standard').bpm,120);assert.equal(get('standard').accents[0],3);validateLibrary(l);});
+test('factory pattern meters and accents match their descriptions',()=>{assert.deepEqual(get('odd-7').bars[0].steps.map(r=>r[0].level),[3,2,3,2,3,2,2]);assert.equal(get('odd-7').bars[0].denominator,8);assert.deepEqual(get('alternating').bars.map(b=>[b.steps.length,b.denominator]),[[4,4],[7,8]]);assert.equal(get('syncopation').bars[0].subdivision,'four');assert.equal(get('heavy-swing').swing,75);});
+test('poly examples use expected independent or shared periods',()=>{const p=get('3-over-4').poly;assert.deepEqual(p.tracks.map(t=>t.cells.length),[4,3]);assert.equal(trackTicks(p,0),trackTicks(p,1));const m=get('5-over-7').poly;assert.equal(trackTicks(m,0),5*PPQ);assert.equal(trackTicks(m,1),7*PPQ);assert.equal(get('phase').poly.tracks[1].phase,90);});
+test('practice examples enable the correct tools',()=>{const s=get('speed');assert.equal(practiceInfo(s.practice,0,s.bpm).bpm,80);assert.equal(practiceInfo(s.practice,96,s.bpm).bpm,140);const g=get('gap');assert.equal(practiceInfo(g.practice,0,g.bpm).gap,false);assert.equal(practiceInfo(g.practice,2,g.bpm).gap,true);assert.equal(get('random').practice.probability,25);assert.equal(get('random').practice.random,true);});
+test('factory module is part of offline release and library is separate',async()=>{const sw=await readFile(new URL('../sw.js',import.meta.url),'utf8'),html=await readFile(new URL('../index.html',import.meta.url),'utf8');assert.ok(sw.includes("'factory.js'"));assert.match(html,/id="factoryList"/);assert.match(html,/id="presetList"/);});

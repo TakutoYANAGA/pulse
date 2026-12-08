@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {defaults,subdivisions,beatDuration,eventFor} from '../rhythm.js';import {nextStep} from '../engine.js';
+test('120 BPM and 7/8 quarter reference',()=>{const s=defaults();assert.equal(beatDuration(s),.5);s.denominator=8;assert.equal(beatDuration(s),.25);});
+for(const [name,sub] of Object.entries(subdivisions))test(`${name}: correct beat boundaries`,()=>{const s={...defaults(),subdivision:name};let b=0,j=0,t=0;for(let k=0;k<4*sub.positions.length;k++){const p=nextStep(s,b,j);t+=p.duration;b=p.beat;j=p.step;}assert(Math.abs(t-2)<1e-12);assert.equal(b,0);assert.equal(j,0);});
+test('muted beat silences subdivisions',()=>{const s=defaults();s.accents[0]=0;for(let j=0;j<4;j++)assert.equal(eventFor(s,0,j).gain,0);});
+test('independent mixer mute',()=>{const s=defaults();s.beatVolumeMute=true;assert.equal(eventFor(s,0,0).gain,0);assert(eventFor(s,0,1).gain>0);s.beatVolumeMute=false;s.subVolumeMute=true;assert(eventFor(s,0,0).gain>0);assert.equal(eventFor(s,0,1).gain,0);});
+test('accent pitch and volume',()=>{const s=defaults();s.master=100;s.volumes[0]=50;assert.equal(eventFor(s,0,0).pitch,1.5);assert.equal(eventFor(s,0,0).gain,.2);assert.equal(eventFor(s,0,1).pitch,1);});

@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {defaults} from '../rhythm.js';import {restoreBars} from '../pattern.js';import {restorePoly} from '../poly.js';import {restorePractice} from '../practice.js';import {snapshot,validateState,validateLibrary,emptyLibrary,mergeLibrary,decodeLibrary,nativeLibrary,folderPaths,toNative,fromNative,uuid} from '../presets.js';
+const state=()=>({...defaults(),mode:'poly',bars:restoreBars(),poly:restorePoly(),practice:restorePractice()});
+const library=()=>({...emptyLibrary(),folders:['Band / Songs'],presets:[{id:uuid(),name:'Riff',folder:'Band / Songs',favorite:true,lastUsed:Date.now(),state:state()}]});
+test('snapshot isolates nested edits',()=>{const s=state(),x=snapshot(s);s.poly.tracks[0].cells[0].level=0;assert.equal(x.poly.tracks[0].cells[0].level,3);});
+test('native roundtrip all modes with dotted poly and pattern',()=>{for(const mode of ['basic','pattern','poly']){const s=state();s.mode=mode;s.poly.timing='polymeter';s.poly.tracks[0].modifier='dotted';s.poly.tracks[1].modifier='triplet';s.poly.tracks[1].pan=-50;s.practice.speed=true;s.bars[0].steps[0][0].volume=75;assert.deepEqual(fromNative(toNative(s)),s);}});
+test('native library dates and folders roundtrip',()=>{const l=library();assert.deepEqual(decodeLibrary(nativeLibrary(l)),l);assert.deepEqual(folderPaths(l),['Band','Band / Songs']);});
+test('merge preserves existing and avoids name/id collision',()=>{const l=library(),m=mergeLibrary(l,l);assert.equal(m.presets[1].name,'Riff (2)');assert.notEqual(m.presets[0].id,m.presets[1].id);assert.equal(l.presets.length,1);});
+test('invalid input and duplicate names rejected',()=>{const l=library();l.presets.push({...l.presets[0],id:uuid(),name:'riff'});assert.throws(()=>validateLibrary(l));const s=state();s.poly.base=8;assert.throws(()=>validateState(s));});
+test('web-only settings are preserved by PWA and rejected by native export',()=>{const l=library();l.presets[0].state.subdivision='shuffle';assert.deepEqual(decodeLibrary(l),l);assert.throws(()=>nativeLibrary(l));});

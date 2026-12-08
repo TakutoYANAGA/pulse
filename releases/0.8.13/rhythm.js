@@ -1,0 +1,7 @@
+export const subdivisions={one:{name:'なし（1）',positions:[0]},two:{name:'2等分',positions:[0,.5]},three:{name:'3連符',positions:[0,1/3,2/3]},four:{name:'4等分',positions:[0,.25,.5,.75]},five:{name:'5連符',positions:Array.from({length:5},(_,i)=>i/5)},six:{name:'6連符',positions:Array.from({length:6},(_,i)=>i/6)},seven:{name:'7連符',positions:Array.from({length:7},(_,i)=>i/7)},eight:{name:'8等分',positions:Array.from({length:8},(_,i)=>i/8)},shuffle:{name:'シャッフル',positions:[0,2/3]},dotted:{name:'付点 3:1',positions:[0,.75]}};
+export const defaultSwing=200/3;
+export const swingRatio=v=>typeof v==='number'&&Number.isFinite(v)?Math.max(50,Math.min(80,v)):defaultSwing;
+export const positionsFor=(division,swing)=>division==='shuffle'?[0,swingRatio(swing)/100]:subdivisions[division].positions;
+export const defaults=()=>({bpm:120,numerator:4,denominator:4,reference:4,subdivision:'one',swing:defaultSwing,accents:[3,2,2,2],volumes:[100,100,100,100],master:80,masterMute:false,beatVolumeMute:false,subVolumeMute:false,beatSound:'short',subSound:'wood',beatVolume:40,subVolume:80});
+export const beatDuration=s=>60/s.bpm*s.reference/s.denominator;
+export function eventFor(s,beat,step){const level=s.accents[beat]??2;return {sound:step===0?s.beatSound:s.subSound,pitch:step===0?[1,.75,1,1.5][level]:1,gain:level===0||s.masterMute||(step===0?s.beatVolumeMute:s.subVolumeMute)?0:s.master/100*(s.volumes[beat]??100)/100*(step===0?s.beatVolume:s.subVolume)/100};}

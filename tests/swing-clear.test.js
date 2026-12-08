@@ -1,0 +1,14 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {defaults,defaultSwing,positionsFor} from '../rhythm.js';
+import {newBar,resizeBar,clearBar,restoreBars,patternNext} from '../pattern.js';
+import {nextStep} from '../engine.js';
+import {timeline,bufferKey,positionAt,renderBuffered} from '../buffered.js';
+import {restorePoly} from '../poly.js';import {restorePractice} from '../practice.js';import {validateState,toNative} from '../presets.js';
+const state=()=>({...defaults(),mode:'basic',bars:restoreBars(),poly:restorePoly(),practice:restorePractice()});
+const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-10,`${a} != ${b}`);
+test('Swing ratio endpoints and legacy default',()=>{close(positionsFor('shuffle')[1],2/3);for(const swing of [50,60,66.7,80]){const s={...state(),subdivision:'shuffle',swing};close(nextStep(s,0,0).duration,swing/200);close(nextStep(s,0,1).duration,0.5-swing/200);}});
+test('Pattern swing and buffered timing share the same positions',()=>{for(const mode of ['basic','pattern']){const s={...state(),mode,subdivision:'shuffle',swing:75,bars:[resizeBar(newBar(),4,4,'shuffle')]};close(patternNext(s,0,0,0).duration,.375);const t=[...timeline(s,1)],events=t.filter(x=>x.event),markers=t.filter(x=>x.marker).map(x=>({time:x.time,...x.marker}));close(events[1].time,.375);close(events[2].time,.5);assert.equal(positionAt(s,markers,.36).step,0);assert.equal(positionAt(s,markers,.38).step,1);}});
+test('Swing invalidates only audio affected by shuffle',()=>{const s=state(),k=bufferKey(s,5);s.swing=75;assert.equal(bufferKey(s,5),k);s.subdivision='shuffle';const a=bufferKey(s,5);s.swing=60;assert.notEqual(bufferKey(s,5),a);s.mode='pattern';s.bars=[resizeBar(newBar(),4,4,'shuffle')];const b=bufferKey(s,5);s.swing=80;assert.notEqual(bufferKey(s,5),b);s.mode='poly';const c=bufferKey(s,5);s.swing=55;assert.equal(bufferKey(s,5),c);});
+test('Clear steps preserves structure and resets independent cells',()=>{const b=resizeBar(newBar(),7,8,'shuffle'),c=clearBar(b);assert.equal(c.denominator,8);assert.equal(c.subdivision,'shuffle');assert.equal(c.steps.length,7);assert.ok(c.steps.flat().every(x=>x.level===0&&x.volume===100));assert.equal(b.steps[0][0].level,3);assert.notEqual(c.steps[0][0],c.steps[0][1]);});
+test('Old presets default to original triplet swing; new values roundtrip',()=>{const s=state();delete s.swing;assert.equal(validateState(s).swing,defaultSwing);s.swing=75;assert.equal(validateState(s).swing,75);assert.throws(()=>toNative(s));s.swing=90;assert.throws(()=>validateState(s));});
+test('Silent WAV remains zero after optimization',async()=>{const s=state();s.accents.fill(0);const r=await renderBuffered(s,2,{rate:8000});assert.ok(new Uint8Array(await r.blob.arrayBuffer()).slice(44).every(x=>x===0));});
