@@ -1,4 +1,4 @@
-const RELEASE='0.9.0';
+const RELEASE='0.9.1';
 const PREFIX='pulse-release:'+self.registration.scope+':';
 const CACHE=PREFIX+RELEASE;
 const ASSETS=['style.css','app.js','mobile.js','engine.js','buffered.js','hybrid.js','progressive.js','buffer-worker.js','buffer-renderer.js','rhythm.js','pattern.js','poly.js','practice.js','presets.js','i18n.js','factory.js','quick-guide.js'];

@@ -2,7 +2,7 @@
 
 [日本語版](README.ja.md)
 
-**Public beta · v0.9.0**
+**Public beta · v0.9.1**
 
 Pulse is a browser-based metronome for musicians practicing everything from steady timekeeping to complex rhythms. It is free to use and requires no account or installation. The interface and built-in Quick Guide are available in English and Japanese.
 

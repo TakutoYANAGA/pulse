@@ -1,3 +1,8 @@
+# Pulse PWA v0.9.1
+
+- Show the active Speed Trainer tempo in the BPM controls and Poly common-cycle duration, without changing the saved tempo.
+- Disable manual tempo changes during trainer playback.
+
 # Pulse PWA v0.8.17
 macOS Pulse v1.1.3 の仕様と旧Web版 v0.6.2 の rhythm.js・クリック音色定義を基にした Basic・Pattern・Poly対応版。録音関連コード・サーバー依存なし。
 

@@ -45,6 +45,7 @@ export class HybridPlayback {
  constructor(getState,position,status,settings){
   this.getState=getState;this.position=position;this.status=status;this.settings=settings;this.live=new Engine(getState,position,status);this.phase='idle';this.cache=new ProgressiveCache();this.diagnostics=new Diagnostics();this.loading=null;this.recycled=null;this.queuedEntry=null;this.transition=null;this.standby=null;this.handoffOffset=null;this.preferredMedia=null;this.priming=null;
   this.live.status=message=>{if(/interrupt|error|blocked/i.test(message))this.log('Live status',message);if(!this.isHybrid){this.status(message);return;}if(!this.transition&&this.phase==='idle'){this.status(this.live.running?`Live · ${message}`:message);this.notifyHybrid();}};
+  this.live.onTempo=bpm=>{if(!this.isHybrid||(!this.transition&&this.phase==='idle'))this.onTempo?.(bpm);};
   this.live.position=(...p)=>{if(!this.isHybrid||(!this.transition&&this.phase==='idle'))this.position(...p);};
  }
  get isHybrid(){return this.settings().mode==='hybrid';}
@@ -201,7 +202,7 @@ export class HybridPlayback {
    this.notifyHybrid();
   }
  }
- draw(){if(!this.isHybrid||this.hidden||this.transition||this.phase!=='playing')return;cancelAnimationFrame(this.frame);const t=this.audio.currentTime,p=positionAt(this.snapshot,this.result.markers,t);this.position(p.beat,p.step,p.bar,p.tick);const format=x=>`${Math.floor(x/60)}:${String(Math.floor(x%60)).padStart(2,'0')}`;const msg=`Buffered · ${format(t)} / ${format(this.result.duration)}${p.info?` · ${p.info.bpm} BPM${p.info.gap?' · Gap':''}`:''}`;if(msg!==this.lastMessage){this.lastMessage=msg;this.status(msg);}this.frame=requestAnimationFrame(()=>this.draw());}
+ draw(){if(!this.isHybrid||this.hidden||this.transition||this.phase!=='playing')return;cancelAnimationFrame(this.frame);const t=this.audio.currentTime,p=positionAt(this.snapshot,this.result.markers,t);this.position(p.beat,p.step,p.bar,p.tick);if(this.snapshot.practice.speed&&p.info)this.onTempo?.(p.info.bpm);const format=x=>`${Math.floor(x/60)}:${String(Math.floor(x%60)).padStart(2,'0')}`;const msg=`Buffered · ${format(t)} / ${format(this.result.duration)}${p.info?` · ${p.info.bpm} BPM${p.info.gap?' · Gap':''}`:''}`;if(msg!==this.lastMessage){this.lastMessage=msg;this.status(msg);}this.frame=requestAnimationFrame(()=>this.draw());}
  stop(message='Ready'){
   if(!this.isHybrid)return this.live.stop(message);
   this.cancelPrime();const t=this.transition;this.transition=null;if(t)clearTimeout(t.timeout);this.cache.cancel();
