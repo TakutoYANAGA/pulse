@@ -45,6 +45,7 @@ export class HybridPlayback {
  constructor(getState,position,status,settings){
   this.getState=getState;this.position=position;this.status=status;this.settings=settings;this.live=new Engine(getState,position,status);this.phase='idle';this.cache=new ProgressiveCache();this.diagnostics=new Diagnostics();this.loading=null;this.recycled=null;this.queuedEntry=null;this.transition=null;this.standby=null;this.handoffOffset=null;this.preferredMedia=null;this.priming=null;
   this.live.status=message=>{if(/interrupt|error|blocked/i.test(message))this.log('Live status',message);if(!this.isHybrid){this.status(message);return;}if(!this.transition&&this.phase==='idle'){this.status(this.live.running?`Live · ${message}`:message);this.notifyHybrid();}};
+  this.live.onDiagnostic=(event,detail)=>this.log(event,detail);
   this.live.onTempo=bpm=>{if(!this.isHybrid||(!this.transition&&this.phase==='idle'))this.onTempo?.(bpm);};
   this.live.position=(...p)=>{if(!this.isHybrid||(!this.transition&&this.phase==='idle'))this.position(...p);};
  }
@@ -171,7 +172,7 @@ export class HybridPlayback {
   const a=this.audio,t={direction:'live'},oldPhase=this.phase;this.transition=t;this.status('Returning to Live…');this.notifyHybrid();
   try{
    // Leave the current media playing while the AudioContext is being resumed.
-   await Promise.race([this.live.ready(),new Promise((_,reject)=>{t.timeout=setTimeout(()=>reject(Error('Audio resume timeout')),4000);})]);
+   await Promise.race([this.live.ready(manual),new Promise((_,reject)=>{t.timeout=setTimeout(()=>reject(Error('Audio resume timeout')),4000);})]);
    if(this.transition!==t)return;clearTimeout(t.timeout);
    if(this.hidden)throw Error('Page hidden');
    const point=livePoint(this.snapshot,this.result,a.currentTime,this.handoffOffset);
@@ -180,7 +181,7 @@ export class HybridPlayback {
    this.live.hidden=false;this.live.launch(point);this.notifyHybrid();void this.prewarm();
   }catch(e){
    if(this.transition!==t)return;clearTimeout(t.timeout);this.transition=null;
-   this.phase=a.paused?'paused':oldPhase;
+   this.log('Live resume failed',`${e.name}: ${e.message}`);this.phase=a.paused?'paused':oldPhase;
    this.status(a.paused?'Audio interrupted · tap Return to Live':'Buffered · Live resume blocked');
    this.notifyHybrid('Tap Return to Live to restore editing');if(!a.paused&&!this.hidden)this.draw();
   }
@@ -189,6 +190,7 @@ export class HybridPlayback {
   if(!this.isHybrid)return this.live.setHidden(hidden);
   const was=this.hidden;this.log('Visibility',hidden?'hidden':'visible');this.hidden=hidden;this.live.hidden=hidden;
   if(hidden){
+   if(!this.live.running)this.live.recoveryNeeded=true;
    this.cancelPrime();this.queuedEntry=null;
    if(this.loading){const old=this.loading;this.loading=null;this.release(old);}
    cancelAnimationFrame(this.frame);this.cache.cancel();

@@ -1,3 +1,7 @@
+# Pulse PWA v0.9.2
+
+- Recover Web Audio after external audio interruptions; bound resume waits and log context state.
+
 # Pulse PWA v0.9.1
 
 - Show the active Speed Trainer tempo in the BPM controls and Poly common-cycle duration, without changing the saved tempo.
