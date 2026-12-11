@@ -48,3 +48,11 @@ test('display preference defaults and localization',()=>{
  for(const s of ['Alignment guides','Full only','All overlaps'])assert.equal(translate(translate(s,'ja'),'en'),s);
  assert.ok(!Object.hasOwn(snapshot({...defaults(),alignmentMode:'all'}),'alignmentMode'));
 });
+
+
+test('Focus does not hide the alignment guide layer',async()=>{
+ const {readFile}=await import('node:fs/promises');
+ const css=await readFile(new URL('../style.css',import.meta.url),'utf8');
+ assert.doesNotMatch(css,/\.focused\s+\.alignment-guides\s*\{[^}]*display\s*:\s*none/);
+ assert.match(css,/\.alignment-guides\s*\{[^}]*pointer-events\s*:\s*none/);
+});

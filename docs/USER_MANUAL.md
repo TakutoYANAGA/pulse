@@ -2,7 +2,7 @@
 
 [日本語](USER_MANUAL.ja.md) · [README](../README.md) · [Technical Reference](TECHNICAL_REFERENCE.md)
 
-**Applies to PWA v0.9.3 (public beta).** This manual describes the implementation in that release, not the native macOS/iOS editions. Browser-dependent behavior is not guaranteed.
+**Applies to PWA v0.9.4 (public beta).** This manual describes the implementation in that release, not the native macOS/iOS editions. Browser-dependent behavior is not guaranteed.
 
 ## 1. Getting started
 
@@ -65,7 +65,7 @@ Expand track details for sound, volume, pan (−100 left to +100 right) and per-
 
 ### Alignment guides
 
-In Polyrhythm, select Alignment guides in the Poly settings: Off, Full only (default), or All overlaps. Thin radial lines connect coincident configured audible pulses between rings. Full alignments are slightly brighter than partial ones. For 3:4 with zero phase, only the cycle head aligns; for 4:5:20, All overlaps displays eight shared positions, including the head. Phase, pulse accent/gain and track mute/solo/gain affect these guides. Master mute and temporary Gap Click/Random Mute suppression do not alter them. Guides are hidden in Focus and Polymeter. The preference is saved locally, not in presets, and can be changed during Live playback without changing the sound or prepared audio.
+In Polyrhythm, select Alignment guides in the Poly settings: Off, Full only (default), or All overlaps. Thin radial lines connect coincident configured audible pulses between rings. Full alignments are slightly brighter than partial ones. For 3:4 with zero phase, only the cycle head aligns; for 4:5:20, All overlaps displays eight shared positions, including the head. Phase, pulse accent/gain and track mute/solo/gain affect these guides. Master mute and temporary Gap Click/Random Mute suppression do not alter them. Guides remain visible in Focus according to the selected preference and are hidden in Polymeter. The preference is saved locally, not in presets, and can be changed during Live playback without changing the sound or prepared audio.
 
 ## 6. Sound and mixer
 

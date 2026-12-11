@@ -1,1 +1,1 @@
-{"name":"pulse-pwa","version":"0.9.3","private":true,"type":"module","scripts":{"build":"node build-release.mjs","test":"node --test tests/*.test.js"}}
+{"name":"pulse-pwa","version":"0.9.4","private":true,"type":"module","scripts":{"build":"node build-release.mjs","test":"node --test tests/*.test.js"}}

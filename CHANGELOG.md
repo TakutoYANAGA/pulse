@@ -1,3 +1,7 @@
+# Pulse PWA v0.9.4
+
+- Preserve Polyrhythm alignment guides in Focus mode according to the selected visibility preference.
+
 # Pulse PWA v0.9.3
 
 - Add optional Polyrhythm alignment guides: Off, Full only (default), All overlaps. Guides respect phase and configured pulse/track audibility.

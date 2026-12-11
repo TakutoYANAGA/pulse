@@ -2,7 +2,7 @@
 
 [日本語](TECHNICAL_REFERENCE.ja.md) · [README](../README.md) · [User Manual](USER_MANUAL.md)
 
-**Implementation baseline: PWA v0.9.3.** This is a source-level description, not a guarantee of browser timing or OS behavior. Internal interfaces may change.
+**Implementation baseline: PWA v0.9.4.** This is a source-level description, not a guarantee of browser timing or OS behavior. Internal interfaces may change.
 
 ## 1. Architecture
 
@@ -48,7 +48,7 @@ Poly uses 960 pulses per quarter note (PPQ) and quarter-note BPM, independent of
 - Cell j onset offset: `((j/n_i + phase_i/360) mod 1) × L_i`.
 - Common cycle: `LCM(L_1, …, L_k)`; seconds at constant BPM: `LCM / 960 × 60/B`.
 
-Alignment guides are display-only. `alignmentGuides` filters `slots` by positive `polyEvent` gain, sorts offsets, groups coincidences within 1e-7 ticks, then returns normalized cycle fractions and participating track indices. Full mode requires every track; All mode requires at least two. No common-cycle expansion is performed. The SVG guide layer is behind pulse markers, ignores pointer events, and is updated only when relevant geometry or configured audibility changes; animation frames do not recalculate it. The local `alignmentMode` preference is excluded from preset snapshots and audio cache keys. Master and temporary practice suppression are not part of the guide mask. Polymeter and Focus suppress the display.
+Alignment guides are display-only. `alignmentGuides` filters `slots` by positive `polyEvent` gain, sorts offsets, groups coincidences within 1e-7 ticks, then returns normalized cycle fractions and participating track indices. Full mode requires every track; All mode requires at least two. No common-cycle expansion is performed. The SVG guide layer is behind pulse markers, ignores pointer events, and is updated only when relevant geometry or configured audibility changes; animation frames do not recalculate it. The local `alignmentMode` preference is excluded from preset snapshots and audio cache keys. Master and temporary practice suppression are not part of the guide mask. Polymeter suppresses the display; Focus preserves the selected guide visibility.
 
 `PolyCursor` keeps one next-event cursor per cell and caches the minimum next tick. `pop` groups coincident events (tolerance 1e-7 ticks) and advances their cursors. It does not materialize the potentially very long common cycle. `seekAfter` advances each cursor strictly beyond the supplied musical tick. Tempo changes re-anchor tick-to-time mapping, rather than changing track phase. The displayed common-cycle duration is evaluated at the current Trainer BPM, not a prediction integrating future tempo changes.
 

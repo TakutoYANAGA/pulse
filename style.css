@@ -72,4 +72,3 @@ header #quickGuideOpen{display:grid;place-items:center;width:44px;height:44px;mi
 /* Subtle static connections behind the interactive pulse markers. */
 .alignment-guides{pointer-events:none;fill:none;stroke:#d9e6e1;stroke-width:1;stroke-linecap:round}
 .alignment-full{stroke-opacity:.36}.alignment-partial{stroke-opacity:.18}
-.focused .alignment-guides{display:none}
