@@ -20,3 +20,19 @@ export class PolyCursor {
  peek(){return this.next;}
  pop(){const tick=this.next,events=[];let next=Infinity;for(const s of this.slots){if(Math.abs(s.next-tick)<1e-7){events.push(s);s.index++;s.next=s.offset+s.index*s.period;}if(s.next<next)next=s.next;}this.next=next;return {tick,events};}
 }
+
+// Display-only alignment guides for the shared Polyrhythm cycle.
+export const normalizeAlignmentGuides=value=>['off','full','all'].includes(value)?value:'full';
+export function alignmentGuides(p,mode='full'){
+ mode=normalizeAlignmentGuides(mode);
+ if(mode==='off'||p.timing!=='polyrhythm'||p.tracks.length<2)return [];
+ const period=trackTicks(p,p.base),groups=[];
+ const audible=slots(p).filter(s=>polyEvent(p,s).gain>0).sort((a,b)=>a.offset-b.offset);
+ for(const slot of audible){
+  const last=groups.at(-1);
+  if(last&&Math.abs(last.offset-slot.offset)<1e-7)last.tracks.push(slot.track);
+  else groups.push({offset:slot.offset,tracks:[slot.track]});
+ }
+ return groups.filter(g=>g.tracks.length>=2&&(mode==='all'||g.tracks.length===p.tracks.length))
+  .map(g=>({fraction:g.offset/period,tracks:g.tracks.sort((a,b)=>a-b),full:g.tracks.length===p.tracks.length}));
+}

@@ -2,7 +2,7 @@
 
 [日本語版](README.ja.md)
 
-**Public beta · v0.9.2**
+**Public beta · v0.9.3**
 
 Pulse is a browser-based metronome for musicians practicing everything from steady timekeeping to complex rhythms. It is free to use and requires no account or installation. The interface and built-in Quick Guide are available in English and Japanese.
 
@@ -21,7 +21,7 @@ Read these documents on the GitHub repository; they are not part of the offline 
 | --- | --- |
 | Basic | 10–400 BPM, tap tempo, subdivisions, adjustable swing, four accent levels and selectable click sounds. |
 | Pattern | Multi-bar sequences, changing meters and custom step accents. |
-| Poly | Up to four independent tracks, polyrhythms, polymeters, phase adjustment, pan, mute and solo. |
+| Poly | Up to four independent tracks, polyrhythms, polymeters, phase adjustment, optional alignment guides, pan, mute and solo. |
 | Practice Tools | Speed Trainer, Gap Click and Random Mute. |
 | Presets | 15 factory presets, personal preset folders and JSON backup. |
 | Focus | A simplified screen for focused practice. |

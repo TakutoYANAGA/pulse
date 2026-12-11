@@ -5,6 +5,7 @@ const pairs=[
 ];
 pairs.push(['FOCUS','集中'],['EXIT','戻る'],['TAP','タップ'],['Beat sound','拍の音色'],['Subdivision sound','分割の音色'],['Beat volume','拍の音量'],['Subdivision volume','分割の音量'],['Beat mute','拍をミュート'],['Subdivision mute','分割をミュート'],['Beat preview','拍の試聴'],['Subdivision preview','分割の試聴'],['macOS export: Basic must have ≤16 beats, equal subdivision, default Swing, no separate mixer mute, and integer Random Mute %. Use PWA export for these settings.','macOS形式ではBasicの拍数は16以下、均等分割、初期Swing、個別ミュートなし、Random Muteは整数％である必要があります。この設定はPWA形式で保存してください。']);
 pairs.push(['Factory Presets','サンプルプリセット'],['My Presets','マイプリセット'],['Copy to My Presets','マイプリセットにコピー'],['Built-in examples. Load to try, or copy to your library.','内蔵サンプルです。読み込んで試すか、マイプリセットにコピーできます。'],['Practice','練習']);
+pairs.push(['Alignment guides','同時発音ガイド'],['Full only','全トラック一致のみ'],['All overlaps','すべての一致']);
 const enToJa=new Map(pairs),jaToEn=new Map(pairs.map(([en,ja])=>[ja,en]));
 // Resolve ambiguous translations deterministically in the English direction.
 jaToEn.set('音量','volume');

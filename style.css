@@ -68,3 +68,8 @@ header #quickGuideOpen{display:grid;place-items:center;width:44px;height:44px;mi
 #quickGuide{box-sizing:border-box;width:min(92vw,520px);max-width:92vw;max-height:calc(100dvh - 32px);overscroll-behavior:contain}
 #quickGuideTopics details{border-top:1px solid var(--line);padding:0 2px 8px}#quickGuideTopics summary{font-weight:600;padding:12px 0;cursor:pointer}#quickGuideTopics p{margin:0 0 12px}.guide-examples{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:8px}.guide-examples button{min-height:44px;font-size:13px;white-space:normal;text-align:left}#quickGuideStatus:empty{display:none}
 @media(max-width:420px){header .active-preset{min-width:0;max-width:24%}header #quickGuideOpen,header #libraryOpen,header #help{width:40px;min-width:40px;padding:8px}}
+
+/* Subtle static connections behind the interactive pulse markers. */
+.alignment-guides{pointer-events:none;fill:none;stroke:#d9e6e1;stroke-width:1;stroke-linecap:round}
+.alignment-full{stroke-opacity:.36}.alignment-partial{stroke-opacity:.18}
+.focused .alignment-guides{display:none}

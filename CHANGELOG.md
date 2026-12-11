@@ -1,3 +1,8 @@
+# Pulse PWA v0.9.3
+
+- Add optional Polyrhythm alignment guides: Off, Full only (default), All overlaps. Guides respect phase and configured pulse/track audibility.
+- Keep guide preferences local and separate from audio and presets.
+
 # Pulse PWA v0.9.2
 
 - Recover Web Audio after external audio interruptions; bound resume waits and log context state.

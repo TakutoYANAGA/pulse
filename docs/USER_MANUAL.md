@@ -2,7 +2,7 @@
 
 [日本語](USER_MANUAL.ja.md) · [README](../README.md) · [Technical Reference](TECHNICAL_REFERENCE.md)
 
-**Applies to PWA v0.9.2 (public beta).** This manual describes the implementation in that release, not the native macOS/iOS editions. Browser-dependent behavior is not guaranteed.
+**Applies to PWA v0.9.3 (public beta).** This manual describes the implementation in that release, not the native macOS/iOS editions. Browser-dependent behavior is not guaranteed.
 
 ## 1. Getting started
 
@@ -62,6 +62,10 @@ Polymeter (same pulse duration):
 In Polymeter choose half, quarter, eighth, sixteenth or thirty-second note, then Straight, Dotted (×1.5) or Triplet (×2/3). Phase (0–359°) delays pulse positions by that fraction of the track period, wrapping within the period; 90° is a quarter cycle. Stop before changing track count, pulse count, timing mode, reference, note value, modifier or phase.
 
 Expand track details for sound, volume, pan (−100 left to +100 right) and per-pulse gains. Mute and Solo are mutually exclusive on each track; multiple tracks can be soloed. If any track is soloed, only unmuted soloed tracks sound. These mixer settings and pulse accents can be edited during Live playback. Common cycle displays the least common multiple of track periods and its duration at the current BPM.
+
+### Alignment guides
+
+In Polyrhythm, select Alignment guides in the Poly settings: Off, Full only (default), or All overlaps. Thin radial lines connect coincident configured audible pulses between rings. Full alignments are slightly brighter than partial ones. For 3:4 with zero phase, only the cycle head aligns; for 4:5:20, All overlaps displays eight shared positions, including the head. Phase, pulse accent/gain and track mute/solo/gain affect these guides. Master mute and temporary Gap Click/Random Mute suppression do not alter them. Guides are hidden in Focus and Polymeter. The preference is saved locally, not in presets, and can be changed during Live playback without changing the sound or prepared audio.
 
 ## 6. Sound and mixer
 
